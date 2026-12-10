@@ -47,7 +47,6 @@ body.viewing{overflow:hidden}
 .gear-card img{width:100%;height:auto;display:block;background:#fff}
 .gear-card h4{margin:12px 0 2px;font-size:1rem;font-weight:640;line-height:1.35}
 .gear-card p{color:var(--muted);margin:0;font-size:.79rem}
-.gear-card .gear-note{margin-top:5px;font-size:.73rem}
 .contact-list{display:grid;justify-items:start;gap:15px;list-style:none;padding:0;margin:0}
 .contact-link{display:inline-flex;align-items:center;gap:12px;text-underline-offset:5px}
 @media(min-width:480px){.gallery{--columns:2}}
