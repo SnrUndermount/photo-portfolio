@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+<defs><linearGradient id="b"><stop stop-color="#161819"/><stop offset=".34" stop-color="#484a4d"/><stop offset="1" stop-color="#161718"/></linearGradient><radialGradient id="g"><stop stop-color="#56716b"/><stop offset=".58" stop-color="#283a42"/><stop offset="1" stop-color="#151a1e"/></radialGradient><pattern id="t" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 0v4" stroke="#777a7b" opacity=".58"/></pattern></defs>
+<rect width="320" height="200" fill="#eeede7"/><ellipse cx="160" cy="174" rx="59" ry="8" fill="#d5d4cb"/>
+<path d="M123 48h74v110c0 9-17 16-37 16s-37-7-37-16Z" fill="url(#b)" stroke="#151617"/><path d="M117 47h86v90c0 8-20 15-43 15s-43-7-43-15Z" fill="url(#b)" stroke="#101112"/>
+<path d="M118 51h84v19c0 8-19 15-42 15s-42-7-42-15Zm0 41h84v38c0 8-19 15-42 15s-42-7-42-15Z" fill="url(#t)"/><path d="M118 74c11 14 74 14 84 0m-84 56c13 14 71 14 84 0" fill="none" stroke="#121314" stroke-width="1.5"/>
+<ellipse cx="160" cy="48" rx="43" ry="21" fill="#303234" stroke="#111213" stroke-width="2"/><ellipse cx="160" cy="48" rx="36" ry="17" fill="#1b1c1e" stroke="#57595b"/><ellipse cx="160" cy="48" rx="28" ry="13" fill="url(#g)" stroke="#111417" stroke-width="2"/><ellipse cx="152" cy="45" rx="11" ry="3" fill="#86a78e" opacity=".29"/><ellipse cx="160" cy="48" rx="6" ry="2.5" fill="#192127"/>
+<text x="160" y="161" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#dcdcdc" letter-spacing=".5">SONY · E 55–210</text>
+</svg>

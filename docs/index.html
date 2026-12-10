@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Фотопортфолио Undermount: пейзажи, природа и город.">
+  <title>Галерея — Undermount</title>
+  <link rel="icon" href="assets/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css">
+  <script src="gallery-data.js" defer></script>
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="Undermount — главная"><img src="assets/logo.webp" alt="" width="84" height="84"><span>UNDERMOUNT<small>PHOTOGRAPHY</small></span></a>
+    <nav aria-label="Главное меню">
+      <a href="./" aria-current="page">Галерея</a>
+      <a href="gear.html">Оборудование</a>
+      <a href="contact.html">Контакты</a>
+    </nav>
+    <div class="sidebar-end">© Undermount</div>
+  </aside>
+  <main class="content" id="content">
+    <header class="topline"><h1>Галерея</h1><span id="photo-count">Избранное</span></header>
+    <div class="gallery" id="gallery"></div>
+    <noscript>Для просмотра галереи включи JavaScript.</noscript>
+  </main>
+  <dialog class="viewer" id="viewer" aria-label="Просмотр фотографии">
+    <button class="viewer-close viewer-control" type="button" aria-label="Закрыть" autofocus>×</button>
+    <button class="viewer-prev viewer-control" type="button" aria-label="Предыдущее фото">‹</button>
+    <figure><img id="large-photo" alt=""></figure>
+    <button class="viewer-next viewer-control" type="button" aria-label="Следующее фото">›</button>
+    <div class="viewer-position" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>
