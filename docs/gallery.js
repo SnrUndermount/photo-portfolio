@@ -23,42 +23,47 @@ function showPhoto(at) {
 
 function render() {
   count.textContent = `${photos.length} ${labels[formatter.select(photos.length)]}`;
-  const ratio = photo => photo.width / photo.height;
-  for (let i = 0; i < photos.length;) {
-    const row = document.createElement('div');
-    row.className = 'photo-row';
-    const pair = i > 0 && photos[i + 1] && Math.min(ratio(photos[i]), ratio(photos[i + 1])) < 1
-      && Math.max(ratio(photos[i]), ratio(photos[i + 1])) < 2;
-    if (!pair && ratio(photos[i]) < 1) row.classList.add('portrait-alone');
-    for (let end = i + (pair ? 2 : 1); i < end; i++) {
-      const photo = photos[i];
-      const at = i;
-      const button = document.createElement('button');
-      button.className = 'photo';
-      button.type = 'button';
-      button.style.setProperty('--share', ratio(photo));
-      button.setAttribute('aria-label', `Открыть: ${photo.alt || `фотография ${at + 1}`}`);
-      const tagged = at === 0 ? 'high' : 'auto';
-      const image = new Image(photo.width, photo.height);
-      image.alt = photo.alt || `Фотография ${at + 1}`;
-      image.loading = at === 0 ? 'eager' : 'lazy';
-      image.fetchPriority = tagged;
-      image.decoding = at === 0 ? 'sync' : 'async';
-      const base = `assets/photos/${photo.id}`;
-      image.sizes = pair ? '(max-width: 720px) 96vw, 46vw' : '(max-width: 720px) 96vw, 74vw';
-      image.srcset = `${base}-grid.webp ${photo.gridWidth}w${photo.largeWidth > photo.gridWidth ? `, ${base}-large.webp ${photo.largeWidth}w` : ''}`;
-      image.src = `${base}-grid.webp`;
-      button.append(image);
-      button.addEventListener('click', () => {
-        trigger = button;
-        showPhoto(at);
-        viewer.showModal();
-        document.body.classList.add('viewing');
-      });
-      row.append(button);
+  const buttons = photos.map((photo, at) => {
+    const button = document.createElement('button');
+    button.className = 'photo';
+    button.type = 'button';
+    button.style.setProperty('--share', photo.width / photo.height);
+    button.setAttribute('aria-label', `Открыть: ${photo.alt || `фотография ${at + 1}`}`);
+    const image = new Image(photo.width, photo.height);
+    image.alt = photo.alt || `Фотография ${at + 1}`;
+    image.loading = at < 5 ? 'eager' : 'lazy';
+    image.fetchPriority = at === 0 ? 'high' : 'auto';
+    image.decoding = 'async';
+    image.src = `assets/photos/${photo.id}-grid.webp`;
+    button.append(image);
+    button.addEventListener('click', () => {
+      trigger = button;
+      showPhoto(at);
+      viewer.showModal();
+      document.body.classList.add('viewing');
+    });
+    return button;
+  });
+
+  let columns;
+  function layout() {
+    const next = Number(getComputedStyle(gallery).getPropertyValue('--columns')) || 1;
+    if (next === columns) return;
+    columns = next;
+    const focused = document.activeElement?.closest('.photo');
+    const rows = document.createDocumentFragment();
+    for (let i = 0; i < buttons.length; i += columns) {
+      const row = document.createElement('div');
+      row.className = 'photo-row';
+      row.classList.toggle('partial', buttons.length - i < columns);
+      row.append(...buttons.slice(i, i + columns));
+      rows.append(row);
     }
-    gallery.append(row);
+    gallery.replaceChildren(rows);
+    focused?.focus({preventScroll: true});
   }
+  layout();
+  window.addEventListener('resize', layout);
 }
 
 function closeViewer() {

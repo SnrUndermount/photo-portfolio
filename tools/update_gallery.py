@@ -9,6 +9,7 @@ import os
 import re
 import sys
 import tempfile
+from datetime import datetime
 from pathlib import Path
 
 try:
@@ -22,7 +23,7 @@ SIZES = {'grid': (1120, 83), 'large': (2560, 87)}
 EXPORT_VERSION = 'v1'
 FORMATS = {'.jpg', '.jpeg', '.png', '.webp'}
 PHOTO_FILE = re.compile(r'v\d+-[a-f0-9]{24}-(?:grid|large)\.webp\Z')
-ORDER = [
+DESCRIPTIONS = [
     ('_DSC0703', 'Туман над зелёными склонами'),
     ('_DSC0805', 'Чайка в окне над морем'),
     ('_DSC0813', 'Портрет чайки на синем фоне'),
@@ -34,8 +35,7 @@ ORDER = [
     ('_DSC0480', 'Оранжевый горизонт в сумерках'),
     ('_DSC0760', 'Скалистый берег и море'),
 ]
-RANK = {stem.casefold(): i for i, (stem, _) in enumerate(ORDER)}
-ALT = {stem.casefold(): description for stem, description in ORDER}
+ALT = {stem.casefold(): description for stem, description in DESCRIPTIONS}
 PREFIX = 'window.portfolioPhotos = '
 
 
@@ -81,13 +81,25 @@ def public_pixels(image):
 
 
 def photo_sort(path):
-    # Original filenames beat explicit copies; numeric prefixes can order new images.
+    # Prefer the original filename over an explicit copy of the same bytes.
     name = path.stem.casefold()
     duplicate_hint = int(bool(re.search(r'\b(?:копия|copy)\b', name)))
-    return RANK.get(name, len(RANK)), duplicate_hint, path.name.casefold(), path.name
+    return duplicate_hint, path.name.casefold(), path.name
 
 
-def build(source, destination, dry_run=False):
+def capture_time(path):
+    try:
+        with Image.open(path) as image:
+            exif = image.getexif()
+            date = exif.get_ifd(0x8769).get(36867) or exif.get(36867)
+            if date:
+                return datetime.strptime(date.strip('\x00 '), '%Y:%m:%d %H:%M:%S')
+    except (OSError, ValueError, TypeError, AttributeError, SyntaxError):
+        pass
+    return datetime.fromtimestamp(path.stat().st_mtime)
+
+
+def build(source, destination, dry_run=False, sort_all_by_capture=False):
     photos = destination / 'assets' / 'photos'
     listing = destination / 'gallery-data.js'
     if not source.is_dir():
@@ -104,7 +116,9 @@ def build(source, destination, dry_run=False):
     except (OSError, ValueError, TypeError, KeyError):
         cache = {}
     seen = set()
-    entries = []
+    batch = []
+    existing = {}
+    previous_rank = {key: i for i, key in enumerate(cache)}
     needed = set()
     created = []
     new = duplicates = 0
@@ -143,7 +157,12 @@ def build(source, destination, dry_run=False):
                 except (OSError, ValueError) as error:
                     raise ValueError(f'{source_file.name}: {error}') from error
             info['alt'] = ALT.get(source_file.stem.casefold(), '')
-            entries.append(info)
+            if sort_all_by_capture or key not in cache:
+                batch.append((capture_time(source_file), info))
+            else:
+                existing[key] = info
+        entries = [info for _, info in sorted(batch, key=lambda item: item[0], reverse=True)]
+        entries.extend(existing[key] for key in sorted(existing, key=previous_rank.__getitem__))
         if not dry_run:
             manifest = PREFIX + json.dumps(entries, indent=2, ensure_ascii=False) + ';\n'
             replace(listing, manifest.encode('utf-8'))
@@ -165,9 +184,11 @@ def main():
     parser.add_argument('--source', type=Path, default=DEFAULT_SOURCE)
     parser.add_argument('--destination', type=Path, default=ROOT / 'docs')
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--sort-all-by-capture', action='store_true',
+                        help='Заново отсортировать всю галерею по дате съёмки')
     args = parser.parse_args()
     try:
-        build(args.source.expanduser(), args.destination.expanduser(), args.dry_run)
+        build(args.source.expanduser(), args.destination.expanduser(), args.dry_run, args.sort_all_by_capture)
     except (ValueError, OSError, Image.DecompressionBombError) as error:
         parser.exit(1, f'Не удалось обновить галерею: {error}\n')
 

@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
-<defs><linearGradient id="b" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#4a4b4d"/><stop offset="1" stop-color="#161718"/></linearGradient><radialGradient id="g"><stop stop-color="#536866"/><stop offset=".44" stop-color="#2f3c41"/><stop offset="1" stop-color="#141619"/></radialGradient><pattern id="t" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".53" fill="#727374" opacity=".6"/></pattern></defs>
-<rect width="320" height="200" fill="#eeede7"/><ellipse cx="160" cy="159" rx="105" ry="8" fill="#d5d4cb"/>
-<path d="M72 66h17v-8h36v8h111q19 0 20 17v52q0 16-14 16H76q-13 0-13-13V76q0-10 9-10Z" fill="url(#b)" stroke="#121314" stroke-width="2"/>
-<path d="M64 91h191v44q0 15-12 15H76q-12 0-12-13Z" fill="#232527"/><path d="M220 88q27-5 35 6v41q0 15-13 15h-22Z" fill="#202122"/><path d="M220 88q27-5 35 6v41q0 15-13 15h-22Z" fill="url(#t)"/>
-<path d="M68 90h58m58 0h32" stroke="#626365"/><rect x="218" y="60" width="26" height="8" rx="2" fill="#292b2c" stroke="#525354"/><path d="M223 61v6m4-6v6m4-6v6m4-6v6m4-6v6" stroke="#747577"/>
-<circle cx="155" cy="111" r="38" fill="#191b1d" stroke="#5b5e60" stroke-width="2"/><circle cx="155" cy="111" r="31" fill="#222427" stroke="#0c0c0e" stroke-width="4"/><circle cx="155" cy="111" r="23" fill="url(#g)" stroke="#101316" stroke-width="2"/><ellipse cx="150" cy="105" rx="11" ry="5" fill="#789885" opacity=".27" transform="rotate(-29 150 105)"/><circle cx="155" cy="111" r="5" fill="#151d23"/>
-<text x="75" y="83" fill="#edede8" font-family="serif" font-weight="bold" font-size="10" letter-spacing="1">SONY</text><text x="207" y="83" fill="#d9d9d7" font-family="sans-serif" font-size="7" text-anchor="end">NEX-6</text><text x="238" y="109" fill="#bebfbd" font-family="serif" font-size="13">α</text>
-</svg>
